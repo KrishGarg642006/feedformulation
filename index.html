@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Krishan Murari">
+<meta name="theme-color" content="#0B0B0E">
+<meta name="format-detection" content="telephone=no">
+<title>Krishan Murari® Feed Formulation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0B0B0E;--card:#16161D;--line:#272732;--red:#DC2626;--red-d:#991b1b;
+  --gold:#FACC15;--txt:#F4F4F5;--mute:#9a9aa8;--ok:#22c55e;--warn:#f59e0b;--bad:#ef4444;
+  --sb:env(safe-area-inset-bottom,0px);--st:env(safe-area-inset-top,0px);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--txt);overflow-x:clip;
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,Helvetica,Arial,sans-serif;
+  padding:var(--st) 0 calc(92px + var(--sb));-webkit-tap-highlight-color:transparent;font-variant-numeric:tabular-nums}
+.wrap{max-width:560px;margin:0 auto;padding:0 14px}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-appearance:none;appearance:none}
+input,select,textarea{font-size:16px;font-family:inherit;color:var(--txt);background:#0f0f15;border:1px solid var(--line);
+  border-radius:11px;padding:0 12px;height:46px;width:100%;min-width:0;max-width:100%;outline:none;-webkit-appearance:none;appearance:none;font-variant-numeric:tabular-nums}
+input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(250,204,21,.15)}
+input[type="date"]{display:block;width:100%;min-width:0;text-align:left;line-height:46px;-webkit-min-logical-width:0}
+input[type="date"]::-webkit-date-and-time-value{text-align:left;min-height:1.2em}
+::placeholder{color:#5b5b6b}
+
+/* Brand header */
+.hdr{padding-top:12px;padding-bottom:6px}
+.brand{display:block;width:100%;background:none;border:1px solid var(--line);border-radius:16px;
+  background:linear-gradient(180deg,#1a1a22,#121218);padding:14px 12px 12px;text-align:center}
+.brand .wm{display:block;font-family:Cinzel,"Times New Roman",Georgia,serif;font-weight:900;font-size:clamp(24px,8vw,34px);
+  letter-spacing:.08em;line-height:1.1;text-transform:uppercase;
+  background:linear-gradient(180deg,#fff3b0 0%,#facc15 38%,#b8860b 62%,#f5d76e 85%,#c99a1a 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 1px 0 rgba(0,0,0,.6))}
+.brand .co{display:block;margin-top:6px;font-size:13px;color:#d4d4dc;letter-spacing:.04em}
+.brand .loc{display:block;font-size:12px;color:var(--mute);margin-top:2px}
+.brand .edit{display:inline-block;margin-top:8px;font-size:11px;color:var(--gold);opacity:.75;letter-spacing:.08em;text-transform:uppercase}
+
+/* Cards */
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-top:12px}
+.hd{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+h2{margin:0;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);font-weight:700}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fld{display:block;min-width:0}
+.fld>span{display:block;font-size:11px;color:var(--mute);margin:0 0 5px 2px;letter-spacing:.05em;text-transform:uppercase}
+.full{grid-column:1/-1}
+.chips{display:flex;gap:6px;margin-top:7px;flex-wrap:wrap}
+.chip{background:#0f0f15;border:1px solid var(--line);border-radius:999px;padding:6px 13px;font-size:13px;color:var(--mute)}
+.chip.on{background:rgba(250,204,21,.12);border-color:var(--gold);color:var(--gold)}
+
+.btn{border:0;border-radius:12px;height:46px;padding:0 16px;font-weight:600;font-size:15px;background:var(--red);color:#fff}
+.btn:active{transform:scale(.98);filter:brightness(.9)}
+.btn.ghost{background:#0f0f15;border:1px solid var(--line);color:var(--txt)}
+.btn.gold{background:var(--gold);color:#1a1300}
+.btn.sm{height:36px;padding:0 12px;font-size:13px;border-radius:10px}
+.btn.full{width:100%}
+.btn.warn{background:var(--warn);color:#1a1000}
+.btns{display:flex;gap:8px}
+
+/* Lot tracker */
+.lot{background:#0f0f15;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:12px}
+.lot-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+.lot-num{font-size:20px;font-weight:700;color:var(--gold)}
+.lot-num small{font-size:13px;color:var(--mute);font-weight:500}
+.badge{font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:#222;color:var(--mute)}
+.badge.ok{background:rgba(34,197,94,.15);color:var(--ok)}
+.badge.short{background:rgba(245,158,11,.15);color:var(--warn)}
+.badge.over{background:rgba(239,68,68,.15);color:var(--bad)}
+.prog{height:6px;background:#23232c;border-radius:4px;margin-top:9px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--gold);transition:width .2s}
+.prog.over i{background:var(--bad)}.prog.ok i{background:var(--ok)}
+#scaleBtn{margin-top:10px;display:none}
+
+/* Ingredient rows */
+.row{background:#101016;border:1px solid var(--line);border-radius:14px;padding:10px;margin-bottom:10px}
+.row-top{display:grid;grid-template-columns:26px 1fr 40px;gap:8px;align-items:center}
+.sr{width:26px;height:26px;border-radius:50%;background:var(--red);color:#fff;font-size:12px;font-weight:700;display:grid;place-items:center}
+.del{width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:#0f0f15;color:#f87171;font-size:22px;line-height:1}
+.row-mid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.row-mid label span{display:block;font-size:10.5px;color:var(--mute);margin:0 0 4px 2px;text-transform:uppercase;letter-spacing:.05em}
+.row-bot{display:flex;justify-content:space-between;align-items:center;margin-top:8px;padding-top:8px;border-top:1px dashed var(--line);font-size:14px}
+.pct{color:var(--mute)}.sub{color:var(--gold);font-weight:700}
+
+/* Costing */
+.hero{background:linear-gradient(135deg,#7f1d1d,#DC2626);border-radius:14px;padding:14px;text-align:center;margin-bottom:10px}
+.hero small{display:block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#fecaca}
+.hero b{display:block;font-size:34px;color:var(--gold);margin-top:2px}
+.kv{display:flex;justify-content:space-between;gap:10px;padding:10px 2px;border-bottom:1px solid var(--line);font-size:15px}
+.kv:last-child{border-bottom:0}
+.kv span:first-child{color:#c7c7d1}
+.kv b{font-weight:600;text-align:right}
+.kv.hl b{color:var(--gold);font-size:17px}
+.kv small{display:block;color:var(--mute);font-size:11px;font-weight:400}
+
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.actions .btn{height:50px}
+
+/* bottom bar */
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(14,14,19,.94);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  border-top:1px solid var(--line);padding:8px 12px calc(8px + var(--sb))}
+.bar-in{max-width:560px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr 1fr 52px;gap:8px;align-items:center}
+.st small{display:block;font-size:10px;color:var(--mute);text-transform:uppercase;letter-spacing:.05em}
+.st b{display:block;font-size:15px;color:var(--gold);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar .pbtn{height:44px;border-radius:12px;border:0;background:var(--red);color:#fff;font-size:20px}
+
+/* keyboard helper */
+#kbBar{position:fixed;left:0;right:0;bottom:0;z-index:60;display:none;background:#1c1c24;border-top:1px solid var(--line);padding:6px 10px;justify-content:space-between;gap:8px}
+#kbBar button{height:38px;border-radius:9px;border:0;padding:0 18px;font-weight:700;font-size:15px;background:var(--red);color:#fff}
+#kbBar button.d{background:#2c2c36}
+
+/* Modals */
+.modal{position:fixed;inset:0;z-index:50;display:none}
+.modal.open{display:block}
+.modal .bd{position:absolute;inset:0;background:rgba(0,0,0,.65)}
+.sheet-b{position:absolute;left:0;right:0;bottom:0;max-height:88vh;overflow:auto;-webkit-overflow-scrolling:touch;background:var(--card);border-top:1px solid var(--line);
+  border-radius:20px 20px 0 0;padding:10px 16px calc(18px + var(--sb));max-width:560px;margin:0 auto}
+.grab{width:42px;height:5px;border-radius:3px;background:#3a3a46;margin:0 auto 12px}
+.sheet-b h3{margin:0 0 12px;font-size:16px;color:var(--gold);letter-spacing:.06em;text-transform:uppercase}
+.sheet-b .fld{margin-bottom:10px}
+.lib-item{background:#0f0f15;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:10px}
+.lib-item b{display:block;font-size:15px}
+.lib-item small{display:block;color:var(--mute);margin:3px 0 8px}
+.lib-item .btns .btn{flex:1}
+.empty{color:var(--mute);text-align:center;padding:20px 0;font-size:14px}
+
+#preview{background:#2a2a30}
+.pv-wrap{position:absolute;inset:0;display:flex;flex-direction:column}
+.pv-tb{display:flex;gap:6px;padding:calc(8px + var(--st)) 10px 8px;background:#121218;border-bottom:1px solid var(--line);align-items:center}
+.pv-tb button{flex:1;height:42px;border-radius:10px;border:0;background:var(--red);color:#fff;font-size:13px;font-weight:700;padding:0 6px}
+.pv-tb button.x{flex:0 0 42px;background:#2c2c36;font-size:20px}
+.pv-tb button.g{background:var(--gold);color:#1a1300}
+.pv-tb button.o{background:#2c2c36}
+.pv-scroll{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;padding:8px}
+.pv-box{margin:0 auto;position:relative}
+.pv-scaler{position:absolute;left:0;top:0;width:794px;transform-origin:top left}
+
+#toast{position:fixed;left:50%;bottom:calc(100px + var(--sb));transform:translateX(-50%) translateY(20px);background:#f4f4f5;color:#111;padding:10px 16px;border-radius:12px;
+  font-size:14px;font-weight:600;opacity:0;pointer-events:none;transition:.25s;z-index:80;max-width:90vw;text-align:center}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* Print */
+@page{size:A4 portrait;margin:10mm}
+@media print{
+  html,body{background:#fff!important;padding:0!important;overflow:visible!important}
+  #app,.bar,#kbBar,#toast,.modal:not(#preview),.pv-tb{display:none!important}
+  #preview{position:static!important;display:block!important;background:#fff!important}
+  .pv-wrap{position:static!important;display:block!important}
+  .pv-scroll{overflow:visible!important;padding:0!important}
+  .pv-box{width:auto!important;height:auto!important;margin:0!important}
+  .pv-scaler{position:static!important;transform:none!important;width:auto!important}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<div id="app">
+  <header class="wrap hdr">
+    <button class="brand" id="brandBtn" type="button" aria-label="Edit profile">
+      <span class="wm" id="brandTxt">Krishan Murari®</span>
+      <span class="co" id="coTxt">Aggarwal Feeds</span>
+      <span class="loc" id="locTxt">Bal Kalan Industrial Area, Amritsar</span>
+      <span class="edit">Tap to edit profile</span>
+    </button>
+  </header>
+
+  <main class="wrap">
+    <section class="card">
+      <div class="hd"><h2>Batch &amp; Cost</h2></div>
+      <div class="grid2">
+        <label class="fld full"><span>Formula / Party Name</span>
+          <input id="fName" type="text" placeholder="e.g. Dairy Special – Sharma Dairy" autocomplete="off" autocapitalize="words" enterkeyhint="next"></label>
+        <label class="fld"><span>Batch ID</span>
+          <input id="fBatch" type="text" placeholder="KM-101" autocomplete="off" autocapitalize="characters" enterkeyhint="next"></label>
+        <label class="fld"><span>Batch Date</span>
+          <input id="fDate" type="date"></label>
+        <label class="fld"><span>Target Lot (kg)</span>
+          <input id="fLot" type="text" inputmode="decimal" placeholder="1000" enterkeyhint="next"></label>
+        <label class="fld"><span>Mfg Cost ₹/kg</span>
+          <input id="fOh" type="text" inputmode="decimal" placeholder="1.50" enterkeyhint="next"></label>
+        <div class="fld full"><span>Bag Size (kg)</span>
+          <input id="fBag" type="text" inputmode="decimal" placeholder="50" enterkeyhint="done">
+          <div class="chips" id="bagChips"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="hd"><h2>Raw Materials</h2>
+        <div class="btns">
+          <button class="btn sm gold" id="sampleBtn" type="button">Sample 1000kg</button>
+          <button class="btn sm ghost" id="clearBtn" type="button">Clear</button>
+        </div>
+      </div>
+      <div class="lot">
+        <div class="lot-top"><div class="lot-num"><span id="lotNow">0.0</span> <small>/ <span id="lotTgt">1000</span> kg</small></div><span class="badge" id="lotBadge">—</span></div>
+        <div class="prog" id="prog"><i></i></div>
+        <button class="btn warn full" id="scaleBtn" type="button">Scale to 1000 kg</button>
+      </div>
+      <div id="rows"></div>
+      <button class="btn ghost full" id="addRow" type="button">＋ Add Ingredient</button>
+    </section>
+
+    <section class="card">
+      <div class="hd"><h2>Costing</h2></div>
+      <div class="hero"><small>Final Production Rate</small><b id="cRate">₹0.00 /kg</b></div>
+      <div class="kv"><span>Raw Material Total</span><b id="cRM">₹0.00</b></div>
+      <div class="kv"><span>Raw Material Rate</span><b id="cRMrate">₹0.00 /kg</b></div>
+      <div class="kv"><span>Total Manufacturing Cost<small id="cMfgNote"></small></span><b id="cMfg">₹0.00</b></div>
+      <div class="kv hl"><span>Grand Total Batch Cost</span><b id="cGrand">₹0.00</b></div>
+      <div class="kv hl"><span>Final Cost per Bag<small id="cBagNote"></small></span><b id="cBag">₹0.00</b></div>
+      <div class="kv"><span>Total Yield</span><b id="cBags">0 bags</b></div>
+    </section>
+
+    <section class="card">
+      <div class="actions">
+        <button class="btn gold" id="saveBtn" type="button">💾 Save Formula</button>
+        <button class="btn ghost" id="libBtn" type="button">📚 Library</button>
+        <button class="btn ghost" id="waBtn" type="button">📋 Copy for WhatsApp</button>
+        <button class="btn" id="prevBtn" type="button">🖨 Batch Sheet</button>
+        <button class="btn ghost full" id="newBtn" type="button" style="grid-column:1/-1">New Batch (keep ingredients: tap · reset all: Clear)</button>
+      </div>
+    </section>
+  </main>
+</div>
+
+<datalist id="ingList"></datalist>
+
+<div class="bar" id="bar"><div class="bar-in">
+  <div class="st"><small>Batch Wt</small><b id="bW">0 kg</b></div>
+  <div class="st"><small>Cost / kg</small><b id="bK">₹0.00</b></div>
+  <div class="st"><small>Cost / Bag</small><b id="bB">₹0.00</b></div>
+  <button class="pbtn" id="barPrint" type="button" aria-label="Print">🖨</button>
+</div></div>
+
+<div id="kbBar"><button class="d" type="button" id="kbDone">Done</button><button type="button" id="kbNext">Next ▸</button></div>
+
+<!-- Profile sheet -->
+<div class="modal" id="profileM"><div class="bd" data-close></div>
+  <div class="sheet-b"><div class="grab"></div>
+    <h3>Edit Profile</h3>
+    <label class="fld"><span>Brand Name</span><input id="pBrand" type="text" autocomplete="off"></label>
+    <label class="fld"><span>Company Name</span><input id="pCo" type="text" autocomplete="off"></label>
+    <label class="fld"><span>Location</span><input id="pLoc" type="text" autocomplete="off"></label>
+    <label class="fld"><span>Phone (optional)</span><input id="pPh" type="tel" inputmode="tel" autocomplete="off"></label>
+    <label class="fld"><span>GSTIN (optional)</span><input id="pGst" type="text" autocapitalize="characters" autocomplete="off"></label>
+    <div class="btns"><button class="btn ghost" style="flex:1" type="button" id="pReset">Reset</button><button class="btn" style="flex:2" type="button" id="pSave">Save Profile</button></div>
+  </div>
+</div>
+
+<!-- Library sheet -->
+<div class="modal" id="libM"><div class="bd" data-close></div>
+  <div class="sheet-b"><div class="grab"></div>
+    <h3>Formulas Library</h3>
+    <div id="libList"></div>
+    <button class="btn ghost full" type="button" data-close>Close</button>
+  </div>
+</div>
+
+<!-- A4 preview -->
+<div class="modal" id="preview">
+  <div class="pv-wrap">
+    <div class="pv-tb">
+      <button class="x" type="button" id="pvClose" aria-label="Close">✕</button>
+      <button type="button" id="pvPrint">AirPrint / PDF</button>
+      <button class="o" type="button" id="pvDl">Download HTML</button>
+      <button class="g" type="button" id="pvShare">Share / WhatsApp</button>
+    </div>
+    <div class="pv-scroll" id="pvScroll"><div class="pv-box" id="pvBox"><div class="pv-scaler" id="pvScaler"></div></div></div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+(function(){
+'use strict';
+var $=function(s,r){return (r||document).querySelector(s)};
+var LS={
+  get:function(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},
+  set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+};
+
+var DEF_PROFILE={brand:'Krishan Murari®',company:'Aggarwal Feeds',location:'Bal Kalan Industrial Area, Amritsar',phone:'',gstin:''};
+var INGREDIENTS=['Maize','Mustard DOC','Soyabean Meal','Cottonseed Cake','Rice Bran','DORB','Wheat Bran','Molasses','Mineral Mixture','Calcite Powder','Salt','Urea','Bypass Fat','Toxin Binder'];
+var BAGS=[25,40,50,60];
+
+var profile=Object.assign({},DEF_PROFILE,LS.get('km_profile',{}));
+function todayStr(){var d=new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+var uid=1;
+function newRow(n,r,w){return {id:uid++,name:n||'',rate:r==null?'':String(r),wt:w==null?'':String(w)}}
+
+var state=Object.assign({name:'',batchId:'KM-101',date:todayStr(),lot:'1000',overhead:'1.50',bag:'50',rows:[]},LS.get('km_draft',{}));
+if(!Array.isArray(state.rows)||!state.rows.length)state.rows=[newRow()];
+state.rows=state.rows.map(function(r){return newRow(r.name,r.rate,r.wt)});
+
+/* ---------- helpers ---------- */
+function num(v){var n=parseFloat(String(v==null?'':v).replace(/,/g,'.'));return isFinite(n)&&n>0?n:0}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function nf(n,d){return (+n).toLocaleString('en-IN',{minimumFractionDigits:d,maximumFractionDigits:d})}
+function inr(n){return '₹'+nf(n,2)}
+function kg(n){return nf(Math.round(n*100)/100,Number.isInteger(Math.round(n*100)/100)?0:2)}
+function kgLive(n){return nf(Math.round(n*100)/100,1).replace(/(\.\d)0$/,'$1')}
+function dmy(s){var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||'');return m?m[3]+'-'+m[2]+'-'+m[1]:(s||'')}
+function toast(t){var e=$('#toast');e.textContent=t;e.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(function(){e.classList.remove('show')},2200)}
+
+/* ---------- calc ---------- */
+function calc(){
+  var rows=state.rows.map(function(r){var rate=num(r.rate),wt=num(r.wt);return {r:r,rate:rate,wt:wt,cost:rate*wt}});
+  var W=0,RM=0;rows.forEach(function(x){W+=x.wt;RM+=x.cost});
+  var lot=num(state.lot),oh=num(state.overhead),bag=num(state.bag);
+  var mfg=oh*W,grand=RM+mfg,rate=W?grand/W:0;
+  return {rows:rows,W:W,RM:RM,lot:lot,oh:oh,bag:bag,mfg:mfg,grand:grand,rmRate:W?RM/W:0,rate:rate,perBag:rate*bag,bags:bag?W/bag:0,diff:Math.round((W-lot)*100)/100};
+}
+var last=calc();
+
+/* ---------- profile UI ---------- */
+function applyProfile(){
+  $('#brandTxt').textContent=profile.brand||DEF_PROFILE.brand;
+  $('#coTxt').textContent=profile.company||'';
+  var l=[profile.location,profile.phone].filter(Boolean).join(' · ');
+  $('#locTxt').textContent=l;
+}
+
+/* ---------- static inputs ---------- */
+var dl=$('#ingList');INGREDIENTS.forEach(function(n){var o=document.createElement('option');o.value=n;dl.appendChild(o)});
+var fields={fName:'name',fBatch:'batchId',fDate:'date',fLot:'lot',fOh:'overhead',fBag:'bag'};
+Object.keys(fields).forEach(function(id){
+  var el=$('#'+id);el.value=state[fields[id]]||'';
+  el.addEventListener('input',function(){state[fields[id]]=el.value;if(id==='fBag')markChips();schedule()});
+});
+var seq=['fName','fBatch','fLot','fOh','fBag'];
+seq.forEach(function(id,i){
+  $('#'+id).addEventListener('keydown',function(e){
+    if(e.key!=='Enter')return;e.preventDefault();
+    if(i<seq.length-1)$('#'+seq[i+1]).focus();
+    else{this.blur();var f=$('#rows .row [data-f="name"]');if(f)f.focus()}
+  });
+});
+var chipBox=$('#bagChips');
+BAGS.forEach(function(b){
+  var c=document.createElement('button');c.type='button';c.className='chip';c.textContent=b+' kg';c.dataset.v=b;
+  c.addEventListener('click',function(){state.bag=String(b);$('#fBag').value=b;markChips();schedule()});
+  chipBox.appendChild(c);
+});
+function markChips(){Array.prototype.forEach.call(chipBox.children,function(c){c.classList.toggle('on',num(state.bag)===+c.dataset.v)})}
+
+/* ---------- rows ---------- */
+var rowsBox=$('#rows');
+function buildRow(r,i){
+  var d=document.createElement('div');d.className='row';d.dataset.id=r.id;
+  d.innerHTML='<div class="row-top"><span class="sr"></span>'+
+    '<input class="in" data-f="name" list="ingList" placeholder="Ingredient name" autocomplete="off" autocapitalize="words" enterkeyhint="next">'+
+    '<button class="del" type="button" aria-label="Delete ingredient">×</button></div>'+
+    '<div class="row-mid"><label><span>Rate ₹/kg</span><input data-f="rate" inputmode="decimal" placeholder="0.00" enterkeyhint="next" autocomplete="off"></label>'+
+    '<label><span>Weight kg</span><input data-f="wt" inputmode="decimal" placeholder="0" enterkeyhint="next" autocomplete="off"></label></div>'+
+    '<div class="row-bot"><span class="pct">0.00%</span><span class="sub">₹0.00</span></div>';
+  d.querySelector('.sr').textContent=i+1;
+  d.querySelector('[data-f=name]').value=r.name;
+  d.querySelector('[data-f=rate]').value=r.rate;
+  d.querySelector('[data-f=wt]').value=r.wt;
+  return d;
+}
+function renderRows(){
+  rowsBox.textContent='';
+  state.rows.forEach(function(r,i){rowsBox.appendChild(buildRow(r,i))});
+}
+function rowById(id){for(var i=0;i<state.rows.length;i++)if(state.rows[i].id===id)return i;return -1}
+rowsBox.addEventListener('input',function(e){
+  var f=e.target.dataset.f;if(!f)return;
+  var row=e.target.closest('.row');var i=rowById(+row.dataset.id);if(i<0)return;
+  state.rows[i][f]=e.target.value;schedule();
+});
+rowsBox.addEventListener('keydown',function(e){
+  if(e.key==='Enter'&&e.target.dataset.f){e.preventDefault();goNext(e.target)}
+});
+rowsBox.addEventListener('click',function(e){
+  if(!e.target.classList.contains('del'))return;
+  var row=e.target.closest('.row');var i=rowById(+row.dataset.id);if(i<0)return;
+  if(state.rows.length===1)state.rows[0]=newRow();else state.rows.splice(i,1);
+  renderRows();schedule();
+});
+function addRow(focus){
+  state.rows.push(newRow());renderRows();schedule();
+  if(focus){var el=rowsBox.lastElementChild.querySelector('[data-f=name]');el.focus();try{el.scrollIntoView({block:'center',behavior:'smooth'})}catch(x){}}
+}
+function goNext(el){
+  var row=el.closest('.row'),f=el.dataset.f;
+  if(f==='name')row.querySelector('[data-f=rate]').focus();
+  else if(f==='rate')row.querySelector('[data-f=wt]').focus();
+  else{
+    var nx=row.nextElementSibling;
+    if(nx&&nx.classList.contains('row')){var n=nx.querySelector('[data-f=name]');n.focus();try{n.scrollIntoView({block:'center',behavior:'smooth'})}catch(x){}}
+    else addRow(true);
+  }
+}
+$('#addRow').addEventListener('click',function(){addRow(true)});
+
+/* keyboard accessory (decimal pad has no Return key on iOS) */
+var kb=$('#kbBar');
+function posKb(){var vv=window.visualViewport;if(!vv)return;kb.style.bottom=Math.max(0,window.innerHeight-vv.height-vv.offsetTop)+'px'}
+if(window.visualViewport){window.visualViewport.addEventListener('resize',posKb);window.visualViewport.addEventListener('scroll',posKb)}
+document.addEventListener('focusin',function(e){
+  if(e.target.closest&&e.target.closest('#rows')&&e.target.dataset.f){kb.style.display='flex';posKb()}
+});
+document.addEventListener('focusout',function(){
+  setTimeout(function(){var a=document.activeElement;if(!(a&&a.closest&&a.closest('#rows')&&a.dataset&&a.dataset.f))kb.style.display='none'},120);
+});
+['kbNext','kbDone'].forEach(function(id){$('#'+id).addEventListener('mousedown',function(e){e.preventDefault()});$('#'+id).addEventListener('touchstart',function(e){e.preventDefault();this.click()},{passive:false})});
+$('#kbNext').addEventListener('click',function(){var a=document.activeElement;if(a&&a.dataset&&a.dataset.f)goNext(a)});
+$('#kbDone').addEventListener('click',function(){var a=document.activeElement;if(a)a.blur();kb.style.display='none'});
+
+/* ---------- sample / clear ---------- */
+$('#sampleBtn').addEventListener('click',function(){
+  var S=[['Maize',22,300],['Mustard DOC',28,150],['Soyabean Meal',45,100],['Cottonseed Cake',30,120],['DORB',18,150],['Wheat Bran',22,80],['Molasses',10,40],['Mineral Mixture',70,25],['Calcite Powder',6,20],['Salt',8,10],['Toxin Binder',150,5]];
+  state.rows=S.map(function(s){return newRow(s[0],s[1],s[2])});
+  state.lot='1000';$('#fLot').value='1000';
+  renderRows();schedule();toast('Sample 1000 kg loaded');
+});
+var clearArmed=false,clearT;
+$('#clearBtn').addEventListener('click',function(){
+  var b=this;
+  if(!clearArmed){clearArmed=true;b.textContent='Tap again';b.style.background='#DC2626';b.style.color='#fff';
+    clearT=setTimeout(function(){clearArmed=false;b.textContent='Clear';b.style.background='';b.style.color=''},3000);return}
+  clearTimeout(clearT);clearArmed=false;b.textContent='Clear';b.style.background='';b.style.color='';
+  state.rows=[newRow()];renderRows();schedule();toast('Ingredients cleared');
+});
+$('#newBtn').addEventListener('click',function(){
+  var m=/^(.*?)(\d+)$/.exec(state.batchId||'');
+  if(m){state.batchId=m[1]+(+m[2]+1)}
+  state.date=todayStr();state.name='';
+  $('#fBatch').value=state.batchId;$('#fDate').value=state.date;$('#fName').value='';
+  schedule();toast('New batch: '+state.batchId);window.scrollTo({top:0,behavior:'smooth'});
+});
+
+/* ---------- Largest-Remainder scaling ---------- */
+function scaleToLot(){
+  var c=calc();if(!c.W||!c.lot)return;
+  var T=Math.round(c.lot*100);
+  var items=c.rows.filter(function(x){return x.wt>0}).map(function(x){
+    var exact=x.wt*T/c.W,fl=Math.floor(exact+1e-9);return {x:x,fl:fl,rem:exact-fl};
+  });
+  var left=T-items.reduce(function(a,i){return a+i.fl},0);
+  items.slice().sort(function(a,b){return b.rem-a.rem}).forEach(function(i){if(left>0){i.fl++;left--}});
+  items.forEach(function(i){
+    var s=(i.fl/100).toFixed(2).replace(/(\.\d*?)0+$/,'$1').replace(/\.$/,'');
+    i.x.r.wt=s;
+  });
+  renderRows();schedule();toast('Scaled to '+kg(c.lot)+' kg exactly');
+}
+$('#scaleBtn').addEventListener('click',scaleToLot);
+
+/* ---------- live update (rAF, in-place) ---------- */
+var raf=0,saveT;
+function schedule(){if(!raf)raf=requestAnimationFrame(update);clearTimeout(saveT);saveT=setTimeout(saveDraft,350)}
+function saveDraft(){LS.set('km_draft',{name:state.name,batchId:state.batchId,date:state.date,lot:state.lot,overhead:state.overhead,bag:state.bag,rows:state.rows.map(function(r){return {name:r.name,rate:r.rate,wt:r.wt}})})}
+function T(id,t){var e=document.getElementById(id);if(e.textContent!==t)e.textContent=t}
+function update(){
+  raf=0;var c=calc();last=c;var els=rowsBox.children;
+  c.rows.forEach(function(x,i){var el=els[i];if(!el)return;
+    var p=el.querySelector('.pct'),s=el.querySelector('.sub');
+    var pt=(c.W?x.wt/c.W*100:0).toFixed(2)+'%',st=inr(x.cost);
+    if(p.textContent!==pt)p.textContent=pt;if(s.textContent!==st)s.textContent=st;
+  });
+  T('lotNow',kgLive(c.W));T('lotTgt',kg(c.lot));
+  var badge=$('#lotBadge'),prog=$('#prog'),sb=$('#scaleBtn'),cls='badge',txt='';
+  if(!c.W){txt='Add weights'}
+  else if(!c.lot){txt='Set target'}
+  else if(Math.abs(c.diff)<0.005){cls+=' ok';txt='✓ Exact match'}
+  else if(c.diff<0){cls+=' short';txt='Short by '+kg(-c.diff)+' kg'}
+  else{cls+=' over';txt='Over by '+kg(c.diff)+' kg'}
+  badge.className=cls;badge.textContent=txt;
+  var pr=c.lot?Math.min(100,c.W/c.lot*100):0;
+  prog.className='prog'+(c.W&&c.lot&&Math.abs(c.diff)<0.005?' ok':(c.diff>0&&c.lot?' over':''));
+  prog.firstElementChild.style.width=pr+'%';
+  var need=c.W>0&&c.lot>0&&Math.abs(c.diff)>=0.005;
+  sb.style.display=need?'block':'none';
+  if(need)sb.textContent='Scale to '+kg(c.lot)+' kg';
+  T('cRate',inr(c.rate)+' /kg');T('cRM',inr(c.RM));T('cRMrate',inr(c.rmRate)+' /kg');
+  T('cMfg',inr(c.mfg));T('cMfgNote','₹'+nf(c.oh,2)+'/kg × '+kg(c.W)+' kg');
+  T('cGrand',inr(c.grand));T('cBag',inr(c.perBag));T('cBagNote','for '+kg(c.bag)+' kg bag');
+  var full=Math.floor(c.bags+1e-9),rem=Math.round((c.W-full*c.bag)*100)/100;
+  T('cBags',nf(Math.round(c.bags*100)/100,2).replace(/\.00$/,'')+' bags'+(c.bag&&rem>0.004&&full>0?' ('+full+' + '+kg(rem)+' kg)':''));
+  T('bW',kgLive(c.W)+' kg');T('bK',inr(c.rate));T('bB',inr(c.perBag));
+}
+
+/* ---------- text summary ---------- */
+function waText(){
+  var c=calc(),p=profile,L=[];
+  L.push('*'+(p.brand||'')+'* | '+(p.company||''));
+  if(p.location)L.push(p.location);
+  if(p.phone)L.push('Ph: '+p.phone);
+  if(p.gstin)L.push('GSTIN: '+p.gstin);
+  L.push('');
+  if(state.name)L.push('*Formula:* '+state.name);
+  L.push('*Batch:* '+(state.batchId||'-')+'  |  *Date:* '+dmy(state.date));
+  L.push('*Target Lot:* '+kg(c.lot)+' kg  |  *Actual:* '+kg(c.W)+' kg');
+  L.push('');L.push('*Ingredients*');
+  var n=0;c.rows.forEach(function(x){
+    if(!x.r.name&&!x.wt)return;n++;
+    L.push(n+'. '+(x.r.name||'Item')+' – '+kg(x.wt)+' kg ('+(c.W?x.wt/c.W*100:0).toFixed(2)+'%) @ '+inr(x.rate)+' = '+inr(x.cost));
+  });
+  L.push('');L.push('*Costing*');
+  L.push('Raw Material: '+inr(c.RM)+' ('+inr(c.rmRate)+'/kg)');
+  L.push('Manufacturing: '+inr(c.mfg)+' (₹'+nf(c.oh,2)+'/kg)');
+  L.push('Grand Total: '+inr(c.grand));
+  L.push('*Final Rate: '+inr(c.rate)+'/kg*');
+  L.push('*Per Bag ('+kg(c.bag)+' kg): '+inr(c.perBag)+'*');
+  L.push('Yield: '+nf(Math.round(c.bags*100)/100,2).replace(/\.00$/,'')+' bags');
+  return L.join('\n');
+}
+function fallbackCopy(t){
+  var ta=document.createElement('textarea');ta.value=t;ta.setAttribute('readonly','');
+  ta.style.cssText='position:fixed;top:0;left:0;opacity:0;font-size:16px;width:1px;height:1px';
+  document.body.appendChild(ta);
+  var ok=false;
+  try{ta.contentEditable=true;ta.readOnly=false;var r=document.createRange();r.selectNodeContents(ta);var s=getSelection();s.removeAllRanges();s.addRange(r);ta.setSelectionRange(0,999999);ok=document.execCommand('copy')}catch(e){}
+  document.body.removeChild(ta);return ok;
+}
+function copyText(t){
+  return new Promise(function(res){
+    if(fallbackCopy(t))return res(true);
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){res(true)},function(){res(false)})}
+    else res(false);
+  });
+}
+$('#waBtn').addEventListener('click',function(){copyText(waText()).then(function(ok){toast(ok?'Copied – paste in WhatsApp':'Copy failed – use Share in preview')})});
+
+/* ---------- library ---------- */
+function formulas(){return LS.get('km_formulas',[])}
+$('#saveBtn').addEventListener('click',function(){
+  var list=formulas(),nm=(state.name||'').trim()||'Untitled',bid=state.batchId||'';
+  var c=calc();
+  var rec={id:'f'+Date.now(),name:nm,batchId:bid,saved:new Date().toISOString(),lot:state.lot,rate:c.rate,data:{name:state.name,batchId:state.batchId,date:state.date,lot:state.lot,overhead:state.overhead,bag:state.bag,rows:state.rows.map(function(r){return {name:r.name,rate:r.rate,wt:r.wt}})}};
+  var idx=-1;list.forEach(function(f,i){if(f.name===nm&&f.batchId===bid)idx=i});
+  if(idx>=0){rec.id=list[idx].id;list[idx]=rec}else list.unshift(rec);
+  LS.set('km_formulas',list);toast(idx>=0?'Formula updated':'Formula saved');
+});
+var delArm=null;
+function renderLib(){
+  var box=$('#libList'),list=formulas();box.textContent='';
+  if(!list.length){box.innerHTML='<div class="empty">No saved formulas yet.<br>Tap “Save Formula” to store one.</div>';return}
+  list.forEach(function(f){
+    var d=document.createElement('div');d.className='lib-item';
+    var dt=new Date(f.saved);
+    d.innerHTML='<b>'+esc(f.name)+'</b><small>'+esc(f.batchId||'-')+' · '+esc(kg(num(f.lot)))+' kg · '+inr(f.rate||0)+'/kg · '+esc(dt.toLocaleDateString('en-IN'))+'</small>'+
+      '<div class="btns"><button class="btn sm" data-a="load" type="button">Load</button><button class="btn sm ghost" data-a="del" type="button">Delete</button></div>';
+    d.addEventListener('click',function(e){
+      var a=e.target.dataset.a;if(!a)return;
+      if(a==='load'){
+        var s=f.data;state={name:s.name||'',batchId:s.batchId||'',date:s.date||todayStr(),lot:s.lot||'1000',overhead:s.overhead||'1.50',bag:s.bag||'50',rows:(s.rows||[]).map(function(r){return newRow(r.name,r.rate,r.wt)})};
+        if(!state.rows.length)state.rows=[newRow()];
+        Object.keys(fields).forEach(function(id){$('#'+id).value=state[fields[id]]||''});
+        markChips();renderRows();schedule();closeModal('libM');toast('Loaded: '+f.name);
+      }else{
+        if(delArm!==f.id){delArm=f.id;e.target.textContent='Tap again';e.target.style.background='#DC2626';e.target.style.color='#fff';setTimeout(function(){delArm=null;if(e.target.isConnected){e.target.textContent='Delete';e.target.style.background='';e.target.style.color=''}},3000);return}
+        LS.set('km_formulas',formulas().filter(function(x){return x.id!==f.id}));delArm=null;renderLib();toast('Deleted');
+      }
+    });
+    box.appendChild(d);
+  });
+}
+$('#libBtn').addEventListener('click',function(){renderLib();openModal('libM')});
+
+/* ---------- modals ---------- */
+function openModal(id){$('#'+id).classList.add('open')}
+function closeModal(id){$('#'+id).classList.remove('open')}
+document.querySelectorAll('.modal [data-close]').forEach(function(b){b.addEventListener('click',function(){closeModal(b.closest('.modal').id)})});
+
+/* profile modal */
+$('#brandBtn').addEventListener('click',function(){
+  $('#pBrand').value=profile.brand;$('#pCo').value=profile.company;$('#pLoc').value=profile.location;$('#pPh').value=profile.phone;$('#pGst').value=profile.gstin;
+  openModal('profileM');
+});
+$('#pSave').addEventListener('click',function(){
+  profile={brand:$('#pBrand').value.trim()||DEF_PROFILE.brand,company:$('#pCo').value.trim(),location:$('#pLoc').value.trim(),phone:$('#pPh').value.trim(),gstin:$('#pGst').value.trim().toUpperCase()};
+  LS.set('km_profile',profile);applyProfile();closeModal('profileM');toast('Profile saved');
+});
+$('#pReset').addEventListener('click',function(){
+  profile=Object.assign({},DEF_PROFILE);LS.set('km_profile',profile);applyProfile();closeModal('profileM');toast('Profile reset');
+});
+
+/* ---------- A4 sheet ---------- */
+var SHEET_CSS=
+'.sheet{width:794px;background:#fff;color:#111;font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;font-size:12px;line-height:1.35}'+
+'.sheet *{box-sizing:border-box}'+
+'.sh-head{background:linear-gradient(135deg,#3b0808,#991b1b 60%,#7f1d1d);color:#fff;padding:18px 22px;border-bottom:5px solid #FACC15;display:flex;justify-content:space-between;gap:16px;align-items:flex-start}'+
+'.sh-brand{font-family:Cinzel,Georgia,"Times New Roman",serif;font-weight:900;font-size:30px;letter-spacing:2px;color:#FACC15;text-transform:uppercase;line-height:1.1}'+
+'.sh-co{font-size:14px;font-weight:700;margin-top:6px}.sh-loc{font-size:11px;color:#fecaca;margin-top:2px}'+
+'.sh-meta{text-align:right;font-size:11.5px;min-width:200px}.sh-meta div{margin-bottom:3px}.sh-meta b{color:#FACC15}'+
+'.sh-title{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:#fecaca;margin-bottom:6px}'+
+'.sh-formula{padding:12px 22px 4px;font-size:16px;font-weight:700;color:#7f1d1d}'+
+'.sh-strip{display:flex;margin:10px 22px;background:#FACC15;border-radius:8px;overflow:hidden;border:1px solid #d4a90a}'+
+'.sh-strip div{flex:1;padding:10px 12px;text-align:center;border-right:1px solid rgba(0,0,0,.15)}.sh-strip div:last-child{border:0}'+
+'.sh-strip small{display:block;font-size:9.5px;letter-spacing:1px;text-transform:uppercase;color:#4a3800;font-weight:700}'+
+'.sh-strip b{display:block;font-size:19px;color:#1a1300;margin-top:2px}'+
+'.sheet table{width:calc(100% - 44px);margin:6px 22px;border-collapse:collapse;font-size:12px}'+
+'.sheet th{background:#DC2626;color:#fff;padding:8px 8px;text-align:left;font-size:11px;letter-spacing:.5px;text-transform:uppercase}'+
+'.sheet td{padding:7px 8px;border-bottom:1px solid #e5e5e5}'+
+'.sheet tr{page-break-inside:avoid;break-inside:avoid}'+
+'.sheet .r{text-align:right}.sheet .c{text-align:center}'+
+'.sheet tbody tr:nth-child(even) td{background:#faf5f5}'+
+'.sheet tfoot td{font-weight:800;background:#FEF3C7;border-top:2px solid #DC2626;border-bottom:0}'+
+'.sh-boxes{display:flex;gap:14px;margin:14px 22px}'+
+'.sh-box{flex:1;border:1px solid #d9d9d9;border-radius:8px;overflow:hidden;page-break-inside:avoid;break-inside:avoid}'+
+'.sh-box h4{margin:0;background:#7f1d1d;color:#FACC15;padding:7px 10px;font-size:11px;letter-spacing:1px;text-transform:uppercase}'+
+'.sh-box div.kv2{display:flex;justify-content:space-between;gap:8px;padding:6px 10px;border-bottom:1px solid #eee;font-size:12px}'+
+'.sh-box div.kv2:last-child{border:0}.sh-box div.hl{background:#FEF3C7;font-weight:800}'+
+'.sh-sign{display:flex;gap:40px;margin:46px 22px 14px;page-break-inside:avoid;break-inside:avoid}'+
+'.sh-sign div{flex:1;border-top:1.5px solid #111;padding-top:5px;text-align:center;font-size:11px;font-weight:700;letter-spacing:.5px}'+
+'.sh-foot{margin:6px 22px 14px;font-size:9.5px;color:#777;text-align:center}';
+
+function sheetHTML(){
+  var c=calc(),p=profile,h='',n=0;
+  var rowsH=c.rows.filter(function(x){return x.r.name||x.wt>0}).map(function(x){
+    n++;return '<tr><td class="c">'+n+'</td><td>'+esc(x.r.name||'—')+'</td><td class="r">'+nf(x.rate,2)+'</td><td class="r">'+nf(x.wt,2)+'</td><td class="r">'+(c.W?x.wt/c.W*100:0).toFixed(2)+'%</td><td class="r">'+nf(x.cost,2)+'</td></tr>';
+  }).join('');
+  if(!rowsH)rowsH='<tr><td colspan="6" class="c" style="color:#888;padding:18px">No ingredients added</td></tr>';
+  var bags=nf(Math.round(c.bags*100)/100,2).replace(/\.00$/,'');
+  h+='<div class="sheet">'+
+  '<div class="sh-head"><div><div class="sh-brand">'+esc(p.brand)+'</div><div class="sh-co">'+esc(p.company)+'</div>'+
+  '<div class="sh-loc">'+esc(p.location)+(p.phone?' · '+esc(p.phone):'')+(p.gstin?' · GSTIN '+esc(p.gstin):'')+'</div></div>'+
+  '<div class="sh-meta"><div class="sh-title">Feed Batch Sheet</div><div>Batch ID: <b>'+esc(state.batchId||'-')+'</b></div><div>Date: <b>'+esc(dmy(state.date))+'</b></div><div>Target Lot: <b>'+kg(c.lot)+' kg</b></div></div></div>'+
+  '<div class="sh-formula">'+esc(state.name||'Untitled Formula')+'</div>'+
+  '<div class="sh-strip"><div><small>Final Rate / kg</small><b>'+inr(c.rate)+'</b></div><div><small>Rate / Bag ('+kg(c.bag)+' kg)</small><b>'+inr(c.perBag)+'</b></div><div><small>Total Batch Cost</small><b>'+inr(c.grand)+'</b></div></div>'+
+  '<table><thead><tr><th class="c" style="width:38px">Sr</th><th>Ingredient</th><th class="r">Rate ₹/kg</th><th class="r">Weight kg</th><th class="r">% Share</th><th class="r">Amount ₹</th></tr></thead><tbody>'+rowsH+'</tbody>'+
+  '<tfoot><tr><td></td><td>TOTAL</td><td></td><td class="r">'+nf(c.W,2)+'</td><td class="r">'+(c.W?'100.00%':'0.00%')+'</td><td class="r">'+nf(c.RM,2)+'</td></tr></tfoot></table>'+
+  '<div class="sh-boxes">'+
+  '<div class="sh-box"><h4>Batch Parameters</h4>'+
+  '<div class="kv2"><span>Target Lot</span><b>'+kg(c.lot)+' kg</b></div>'+
+  '<div class="kv2"><span>Actual Batch Weight</span><b>'+nf(c.W,2)+' kg</b></div>'+
+  '<div class="kv2"><span>Mfg / Overhead</span><b>₹'+nf(c.oh,2)+' /kg</b></div>'+
+  '<div class="kv2"><span>Bag Size</span><b>'+kg(c.bag)+' kg</b></div>'+
+  '<div class="kv2"><span>Total Yield</span><b>'+bags+' bags</b></div></div>'+
+  '<div class="sh-box"><h4>Costing Breakdown</h4>'+
+  '<div class="kv2"><span>Raw Material Total</span><b>'+inr(c.RM)+'</b></div>'+
+  '<div class="kv2"><span>Raw Material Rate</span><b>'+inr(c.rmRate)+' /kg</b></div>'+
+  '<div class="kv2"><span>Manufacturing Cost</span><b>'+inr(c.mfg)+'</b></div>'+
+  '<div class="kv2 hl"><span>Grand Total</span><b>'+inr(c.grand)+'</b></div>'+
+  '<div class="kv2 hl"><span>Final Rate / kg</span><b>'+inr(c.rate)+'</b></div></div></div>'+
+  '<div class="sh-sign"><div>Prepared By</div><div>Approved By</div></div>'+
+  '<div class="sh-foot">Generated '+esc(new Date().toLocaleString('en-IN'))+' · '+esc(p.brand)+' · '+esc(p.company)+'</div></div>';
+  return h;
+}
+var pvStyle=document.createElement('style');pvStyle.textContent=SHEET_CSS;document.head.appendChild(pvStyle);
+
+function fitSheet(){
+  var sc=$('#pvScroll'),scaler=$('#pvScaler'),box=$('#pvBox');
+  var s=Math.min(1,(sc.clientWidth-16)/794);
+  scaler.style.transform='scale('+s+')';
+  var sh=scaler.firstElementChild;var hh=sh?sh.offsetHeight:0;
+  box.style.width=(794*s)+'px';box.style.height=(hh*s)+'px';
+}
+function openPreview(){
+  $('#pvScaler').innerHTML=sheetHTML();openModal('preview');
+  requestAnimationFrame(fitSheet);
+}
+window.addEventListener('resize',function(){if($('#preview').classList.contains('open'))fitSheet()});
+window.addEventListener('orientationchange',function(){setTimeout(function(){if($('#preview').classList.contains('open'))fitSheet()},250)});
+$('#prevBtn').addEventListener('click',openPreview);
+$('#barPrint').addEventListener('click',openPreview);
+$('#pvClose').addEventListener('click',function(){closeModal('preview')});
+$('#pvPrint').addEventListener('click',function(){
+  try{window.print()}catch(e){toast('Print blocked – use Download HTML')}
+});
+function fullDoc(){
+  var title=(profile.brand||'Batch')+' '+(state.batchId||'')+' '+(state.name||'');
+  return '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'+
+  '<title>'+esc(title)+'</title><link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&display=swap" rel="stylesheet"><style>'+
+  SHEET_CSS+'@page{size:A4 portrait;margin:10mm}html,body{margin:0;background:#e5e5e5}.sheet{margin:0 auto;background:#fff}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}'+
+  '.pbtn{position:fixed;right:12px;bottom:12px;background:#DC2626;color:#fff;border:0;border-radius:10px;padding:12px 18px;font-size:16px;font-weight:700}'+
+  '@media print{html,body{background:#fff}.sheet{width:auto}.pbtn{display:none}}</style></head><body>'+sheetHTML()+
+  '<button class="pbtn" onclick="window.print()">Print / Save PDF</button>'+
+  '<script>(function(){var s=document.querySelector(".sheet");function f(){s.style.zoom=Math.min(1,innerWidth/794)}f();addEventListener("resize",f);addEventListener("beforeprint",function(){s.style.zoom=1});addEventListener("afterprint",f)})();<\/script></body></html>';
+}
+$('#pvDl').addEventListener('click',function(){
+  var name=((profile.brand||'Batch').replace(/[^\w]+/g,'')+'_'+(state.batchId||'sheet')).replace(/[^\w\-]+/g,'_')+'.html';
+  try{
+    var blob=new Blob([fullDoc()],{type:'text/html'}),url=URL.createObjectURL(blob);
+    var a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();document.body.removeChild(a);
+    setTimeout(function(){URL.revokeObjectURL(url)},30000);toast('Sheet downloaded');
+  }catch(e){toast('Download failed')}
+});
+$('#pvShare').addEventListener('click',function(){
+  var t=waText();
+  if(navigator.share){navigator.share({text:t}).catch(function(){})}
+  else copyText(t).then(function(ok){toast(ok?'Summary copied':'Copy failed')});
+});
+
+/* ---------- PWA bits ---------- */
+(function(){
+  try{
+    var cv=document.createElement('canvas');cv.width=cv.height=180;var x=cv.getContext('2d');
+    var g=x.createLinearGradient(0,0,180,180);g.addColorStop(0,'#450a0a');g.addColorStop(1,'#991b1b');x.fillStyle=g;x.fillRect(0,0,180,180);
+    x.strokeStyle='#FACC15';x.lineWidth=5;x.strokeRect(10,10,160,160);
+    x.fillStyle='#FACC15';x.font='700 76px Georgia,serif';x.textAlign='center';x.textBaseline='middle';x.fillText('KM',90,94);
+    var l=document.createElement('link');l.rel='apple-touch-icon';l.href=cv.toDataURL('image/png');document.head.appendChild(l);
+    var man={name:'Krishan Murari Feed Formulation',short_name:'Krishan Murari',start_url:'.',display:'standalone',background_color:'#0B0B0E',theme_color:'#0B0B0E',icons:[{src:cv.toDataURL('image/png'),sizes:'180x180',type:'image/png'}]};
+    var m=document.createElement('link');m.rel='manifest';m.href='data:application/manifest+json,'+encodeURIComponent(JSON.stringify(man));document.head.appendChild(m);
+  }catch(e){}
+})();
+
+/* ---------- init ---------- */
+applyProfile();markChips();renderRows();update();
+window.addEventListener('pagehide',saveDraft);
+document.addEventListener('visibilitychange',function(){if(document.hidden)saveDraft()});
+})();
+</script>
+</body>
+</html>
